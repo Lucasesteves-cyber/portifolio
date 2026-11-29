@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lucas Esteves // Console</title>
 <meta name="description" content="Portfólio de Lucas Esteves Menezes — Ciência da Computação (UNICAP), Engenharia de Software e Compiladores.">
+<meta name="author" content="Lucas Esteves Menezes">
+<meta name="theme-color" content="#050505">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- Preview ao compartilhar o link (LinkedIn, WhatsApp, Discord) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Lucas Esteves Menezes — Portfólio">
+<meta property="og:description" content="Estudante de Ciência da Computação na UNICAP. Compiladores em C, sistemas em Java e interfaces web.">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/237734849?v=4">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Lucas Esteves Menezes — Portfólio">
+<meta name="twitter:description" content="Estudante de Ciência da Computação na UNICAP. Compiladores em C, sistemas em Java e interfaces web.">
+<meta name="twitter:image" content="https://avatars.githubusercontent.com/u/237734849?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -14,19 +28,20 @@
   --surface-1: #0d0d0d;
   --surface-2: #141414;
   --border-steel: #2a2a2a;
-  --neon-cyan: #00fff2;
-  --neon-magenta: #ff00ff;
-  --neon-amber: #ffb800;
-  --neon-red: #ff0033;
-  --neon-green: #39ff14;
+  /* cor moderada: nomes mantidos, neon trocado por tons mais maduros */
+  --neon-cyan: #4fd1d9;     /* acento principal: ciano suave */
+  --neon-magenta: #b48ce0;  /* secundário: violeta suave */
+  --neon-amber: #e0b45a;
+  --neon-red: #e0606c;
+  --neon-green: #6fcf8f;
   --text-primary: #e8e8e8;
   --text-dim: #8a8a8a;
   --font-display: 'Orbitron', 'Syncopate', sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
   --space-1: 8px; --space-2: 16px; --space-3: 24px;
   --space-4: 32px; --space-5: 48px; --space-6: 64px;
-  --shadow-cyan: 4px 4px 0px var(--neon-cyan);
-  --shadow-magenta: 4px 4px 0px var(--neon-magenta);
+  --shadow-cyan: 4px 4px 0px #1c5459;
+  --shadow-magenta: 4px 4px 0px #4a3a5e;
   --t-fast: 80ms;
   --t-snap: 120ms;
 }
@@ -53,7 +68,7 @@ body::after {
     linear-gradient(var(--border-steel) 1px, transparent 1px),
     linear-gradient(90deg, var(--border-steel) 1px, transparent 1px);
   background-size: 64px 64px;
-  opacity: 0.25;
+  opacity: 0.12;
 }
 a { color: var(--neon-cyan); }
 :focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 2px; }
@@ -99,7 +114,7 @@ h1 .glitch::after { color: var(--text-primary); clip-path: inset(70% 0 0 0); tra
   96% { transform: translate(4px, -1px); opacity: 1; }
 }
 .prism { height: 4px; width: 100%; max-width: 420px; margin: 0 0 var(--space-3);
-  background: linear-gradient(90deg, #ff0033, #ffb800, #39ff14, #00fff2, #3b5bff, #ff00ff); }
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta)); }
 .lead { font-size: 17px; color: var(--text-primary); max-width: 56ch; margin: 0 0 var(--space-4); }
 .lead b { color: var(--neon-cyan); font-weight: 500; }
 .cta { display: flex; flex-wrap: wrap; gap: var(--space-2); }
@@ -124,7 +139,7 @@ h1 .glitch::after { color: var(--text-primary); clip-path: inset(70% 0 0 0); tra
 .id-card { border: 2px solid var(--border-steel); background: var(--surface-1); box-shadow: 8px 8px 0 var(--surface-2); }
 .id-card .photo { position: relative; aspect-ratio: 1 / 1; border-bottom: 2px solid var(--border-steel); overflow: hidden; background: var(--surface-2); }
 .id-card .photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.15); mix-blend-mode: screen; }
-.id-card .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,255,242,0.25)); }
+.id-card .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(79,209,217,0.18)); }
 .corner { position: absolute; width: 18px; height: 18px; border: 2px solid var(--neon-cyan); z-index: 2; }
 .corner.tl { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
 .corner.br { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
@@ -205,8 +220,22 @@ table.data tr:hover td:first-child { transform: translateX(6px); }
 .st.run::before { content: "▲ "; }
 .cat { color: var(--neon-magenta); font-size: 12px; text-transform: uppercase; }
 
+/* Certificados */
+.certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+.cert { margin: 0; border: 2px solid var(--border-steel); background: var(--surface-1); transition: border-color var(--t-fast) steps(2), transform var(--t-fast) steps(2), box-shadow var(--t-fast) steps(2); }
+.cert:hover, .cert:focus-within { border-color: var(--neon-cyan); transform: translate(-2px, -2px); box-shadow: var(--shadow-cyan); }
+.cert-open { display: block; width: 100%; padding: 0; border: 0; border-bottom: 2px solid var(--border-steel); background: var(--surface-2); cursor: zoom-in; }
+.cert-open img { display: block; width: 100%; height: auto; aspect-ratio: 10 / 7; object-fit: cover; }
+.cert figcaption { padding: var(--space-2); display: flex; flex-direction: column; gap: 4px; }
+.cert figcaption b { font-family: var(--font-display); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+.cert figcaption span { font-size: 12px; color: var(--text-dim); }
+#cert-view { padding: 0; border: 2px solid var(--neon-cyan); background: var(--void-black); max-width: min(1100px, 94vw); box-shadow: 8px 8px 0 #1c5459; }
+#cert-view::backdrop { background: rgba(0,0,0,0.85); }
+#cert-view img { display: block; width: 100%; height: auto; max-height: 85vh; object-fit: contain; }
+.cert-close { display: block; margin-left: auto; padding: var(--space-1) var(--space-2); border: 0; border-bottom: 2px solid var(--border-steel); border-left: 2px solid var(--border-steel); background: var(--surface-1); color: var(--neon-cyan); font-family: var(--font-display); font-size: 11px; letter-spacing: 0.15em; cursor: pointer; }
+
 /* Contato */
-.contact-box { display: grid; grid-template-columns: 1fr auto; gap: var(--space-4); align-items: center; border: 2px solid var(--neon-cyan); padding: var(--space-5) var(--space-4); background: var(--surface-1); box-shadow: 8px 8px 0 var(--neon-magenta); }
+.contact-box { display: grid; grid-template-columns: 1fr auto; gap: var(--space-4); align-items: center; border: 2px solid var(--neon-cyan); padding: var(--space-5) var(--space-4); background: var(--surface-1); box-shadow: 8px 8px 0 #4a3a5e; }
 .contact-box h2 { font-size: clamp(24px, 4vw, 40px); margin-bottom: var(--space-2); }
 .contact-box p { margin: 0; color: var(--text-dim); max-width: 52ch; }
 .contact-links { display: flex; flex-direction: column; gap: var(--space-2); }
@@ -215,8 +244,9 @@ footer { padding: var(--space-4) 0; border-top: 2px solid var(--border-steel); m
 footer .wrap { display: flex; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; }
 
 /* ---------- RESPONSIVO ---------- */
+@media (max-width: 1000px) { .certs { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 860px) {
-  .hero-grid, .about-grid, .projects, .skills, .contact-box { grid-template-columns: 1fr; }
+  .hero-grid, .certs, .about-grid, .projects, .skills, .contact-box { grid-template-columns: 1fr; }
   .id-card { max-width: 360px; }
   nav.top ul { display: none; }
   .proj.featured { grid-column: auto; }
@@ -242,7 +272,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: var(--space-2
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#projetos">Projetos</a></li>
       <li><a href="#stack">Stack</a></li>
-      <li><a href="#cursos">Cursos</a></li>
+      <li><a href="#cursos">Formação</a></li>
+      <li><a href="#certificados">Certificados</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
     <span class="status-led"><i></i>ONLINE // REC-PE</span>
@@ -300,7 +331,7 @@ Construir o futuro <span class="c-am">linha por linha</span>.
         <div class="stat-col">
           <div class="stat"><b>06</b><span>Repositórios públicos</span></div>
           <div class="stat"><b>04</b><span>Linguagens em uso</span></div>
-          <div class="stat"><b>08</b><span>Cursos &amp; trilhas</span></div>
+          <div class="stat"><b>05</b><span>Certificados</span></div>
           <div class="stat"><b>01</b><span>Compilador escrito</span></div>
           <div class="stat wide"><b>Java · C · JavaScript · Figma</b><span>Do back-end à interface</span></div>
         </div>
@@ -383,15 +414,11 @@ Construir o futuro <span class="c-am">linha por linha</span>.
   <!-- CURSOS -->
   <section id="cursos">
     <div class="wrap">
-      <div class="sec-head"><span class="idx">[04]</span><h2>Cursos &amp; Formação</h2><span class="rule"></span></div>
+      <div class="sec-head"><span class="idx">[04]</span><h2>Formação</h2><span class="rule"></span></div>
       <table class="data">
         <thead><tr><th>Curso</th><th class="hide-sm">Instituição</th><th class="hide-sm">Área</th><th>Status</th></tr></thead>
         <tbody>
           <tr><td>Bacharelado em Ciência da Computação</td><td class="hide-sm">UNICAP</td><td class="hide-sm cat">Graduação</td><td><span class="st run">Cursando</span></td></tr>
-          <tr><td>Imersão Agentes de IA na Prática</td><td class="hide-sm">Daxus</td><td class="hide-sm cat">IA</td><td><span class="st done">Concluído</span></td></tr>
-          <tr><td>Engenharia de Prompts e Claude</td><td class="hide-sm">Daxus</td><td class="hide-sm cat">IA</td><td><span class="st done">Concluído</span></td></tr>
-          <tr><td>Jornada Inteligência Artificial</td><td class="hide-sm">Hashtag Treinamentos</td><td class="hide-sm cat">IA</td><td><span class="st done">Concluído</span></td></tr>
-          <tr><td>IA para Aprender</td><td class="hide-sm">UNICAP</td><td class="hide-sm cat">IA</td><td><span class="st done">Concluído</span></td></tr>
           <tr><td>Construção de Compiladores (C)</td><td class="hide-sm">UNICAP</td><td class="hide-sm cat">Engenharia</td><td><span class="st done">Concluído</span></td></tr>
           <tr><td>Estrutura de Dados Lineares (C/C++)</td><td class="hide-sm">UNICAP</td><td class="hide-sm cat">Engenharia</td><td><span class="st done">Concluído</span></td></tr>
           <tr><td>Design de Interface e Usabilidade (Figma)</td><td class="hide-sm">UNICAP</td><td class="hide-sm cat">Design</td><td><span class="st done">Concluído</span></td></tr>
@@ -399,6 +426,39 @@ Construir o futuro <span class="c-am">linha por linha</span>.
         </tbody>
       </table>
     </div>
+  </section>
+
+  <!-- CERTIFICADOS -->
+  <section id="certificados">
+    <div class="wrap">
+      <div class="sec-head"><span class="idx">[05]</span><h2>Certificados</h2><span class="rule"></span></div>
+      <div class="certs">
+        <figure class="cert">
+          <button type="button" class="cert-open" aria-label="Ampliar certificado: Imersão Claude na Prática"><img src="certificados/claude-na-pratica.jpg" alt="Certificado Imersão Claude na Prática — Daxus" width="1400" height="990" loading="lazy"></button>
+          <figcaption><b>Imersão Claude na Prática</b><span>Daxus · 07/11/2026 · 8h</span></figcaption>
+        </figure>
+        <figure class="cert">
+          <button type="button" class="cert-open" aria-label="Ampliar certificado: Jornada Inteligência Artificial"><img src="certificados/jornada-ia-hashtag.jpg" alt="Certificado Jornada Inteligência Artificial — Hashtag Treinamentos" width="1400" height="980" loading="lazy"></button>
+          <figcaption><b>Jornada Inteligência Artificial</b><span>Hashtag Treinamentos · 29/10/2026 · 8h</span></figcaption>
+        </figure>
+        <figure class="cert">
+          <button type="button" class="cert-open" aria-label="Ampliar certificado: Imersão Agentes de IA na Prática"><img src="certificados/agentes-ia-daxus.jpg" alt="Certificado Imersão Agentes de IA na Prática — Daxus" width="1400" height="990" loading="lazy"></button>
+          <figcaption><b>Imersão Agentes de IA na Prática</b><span>Daxus · 10/10/2026 · 8h</span></figcaption>
+        </figure>
+        <figure class="cert">
+          <button type="button" class="cert-open" aria-label="Ampliar certificado: IA para Aprender"><img src="certificados/ia-para-aprender-unicap.jpg" alt="Certificado IA para Aprender — UNICAP Extensão" width="1400" height="986" loading="lazy"></button>
+          <figcaption><b>IA para Aprender</b><span>UNICAP Extensão · 09/2026 · 4h</span></figcaption>
+        </figure>
+        <figure class="cert">
+          <button type="button" class="cert-open" aria-label="Ampliar certificado: IA para Todos"><img src="certificados/ia-para-todos.jpg" alt="Certificado IA para Todos — StartSe e Movimento IA Brasil" width="1400" height="970" loading="lazy"></button>
+          <figcaption><b>IA para Todos</b><span>StartSe · Movimento IA Brasil · 2026 · 4h</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <dialog id="cert-view" aria-label="Certificado ampliado">
+      <button type="button" class="cert-close" aria-label="Fechar">✕ FECHAR</button>
+      <img alt="">
+    </dialog>
   </section>
 
   <!-- CONTATO -->
@@ -428,6 +488,15 @@ Construir o futuro <span class="c-am">linha por linha</span>.
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
+  const view = document.getElementById('cert-view');
+  const viewImg = view.querySelector('img');
+  document.querySelectorAll('.cert-open').forEach(btn => btn.addEventListener('click', () => {
+    const img = btn.querySelector('img');
+    viewImg.src = img.src; viewImg.alt = img.alt;
+    view.showModal();
+  }));
+  view.querySelector('.cert-close').addEventListener('click', () => view.close());
+  view.addEventListener('click', e => { if (e.target === view) view.close(); });
   const skills = [
     ['Java', 10], ['C', 10], ['C++', 6], ['JavaScript', 7],
     ['HTML/CSS', 8], ['Tailwind', 5], ['Git/GitHub', 8], ['Figma', 7],
