@@ -232,6 +232,21 @@ table.data tr:hover td:first-child { transform: translateX(6px); }
 #cert-view { padding: 0; border: 2px solid var(--neon-cyan); background: var(--void-black); max-width: min(1100px, 94vw); box-shadow: 8px 8px 0 #1c5459; }
 #cert-view::backdrop { background: rgba(0,0,0,0.85); }
 #cert-view img { display: block; width: 100%; height: auto; max-height: 85vh; object-fit: contain; }
+.cert-valid { font-size: 12px; text-decoration: none; margin-top: 4px; align-self: flex-start; }
+.cert-valid:hover { color: var(--neon-magenta); }
+/* Curso em andamento: vários certificados agrupados num card só */
+.course { margin-bottom: var(--space-4); border: 2px solid var(--neon-magenta); background: var(--surface-1); box-shadow: var(--shadow-magenta); }
+.course > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: var(--space-2) var(--space-4); align-items: center; padding: var(--space-3); }
+.course > summary::-webkit-details-marker { display: none; }
+.course-tag { display: inline-block; background: var(--neon-amber); color: var(--void-black); font-family: var(--font-display); font-size: 10px; font-weight: 700; letter-spacing: 0.2em; padding: 2px var(--space-1); margin-bottom: var(--space-1); }
+.course-meta { font-size: 12px; color: var(--text-dim); margin: 0; }
+.course-stats { display: flex; gap: var(--space-3); text-align: right; }
+.course-stats b { display: block; font-family: var(--font-display); font-size: 26px; color: var(--neon-cyan); line-height: 1.1; }
+.course-stats span { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+.course-toggle { grid-column: 1 / -1; font-family: var(--font-display); font-size: 11px; letter-spacing: 0.15em; color: var(--neon-cyan); text-transform: uppercase; }
+.course-toggle::before { content: "▸ "; }
+.course[open] .course-toggle::before { content: "▾ "; }
+.course-body { padding: 0 var(--space-3) var(--space-3); }
 .cert-close { display: block; margin-left: auto; padding: var(--space-1) var(--space-2); border: 0; border-bottom: 2px solid var(--border-steel); border-left: 2px solid var(--border-steel); background: var(--surface-1); color: var(--neon-cyan); font-family: var(--font-display); font-size: 11px; letter-spacing: 0.15em; cursor: pointer; }
 
 /* Contato */
@@ -246,7 +261,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: var(--space-2
 /* ---------- RESPONSIVO ---------- */
 @media (max-width: 1000px) { .certs { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 860px) {
-  .hero-grid, .certs, .about-grid, .projects, .skills, .contact-box { grid-template-columns: 1fr; }
+  .hero-grid, .certs, .about-grid, .projects, .skills, .contact-box, .course > summary { grid-template-columns: 1fr; }
+  .course-stats { text-align: left; }
   .id-card { max-width: 360px; }
   nav.top ul { display: none; }
   .proj.featured { grid-column: auto; }
@@ -432,6 +448,31 @@ Construir o futuro <span class="c-am">linha por linha</span>.
   <section id="certificados">
     <div class="wrap">
       <div class="sec-head"><span class="idx">[05]</span><h2>Certificados</h2><span class="rule"></span></div>
+
+      <!-- Bootcamp DIO: novos certificados entram em .course-body e os números em .course-stats -->
+      <details class="course">
+        <summary>
+          <div>
+            <span class="course-tag">EM ANDAMENTO</span>
+            <h3>Bootcamp Itaú — Java com Inteligência Artificial</h3>
+            <p class="course-meta">DIO · desde 12/2026</p>
+          </div>
+          <div class="course-stats">
+            <div><b>1</b><span>Certificado</span></div>
+            <div><b>1h</b><span>Concluídas</span></div>
+          </div>
+          <span class="course-toggle">Ver certificados do bootcamp</span>
+        </summary>
+        <div class="course-body">
+          <div class="certs">
+            <figure class="cert">
+              <button type="button" class="cert-open" aria-label="Ampliar certificado: Boas-vindas ao Bootcamp Itaú"><img src="certificados/dio-itau-01-boas-vindas.jpg" alt="Certificado Boas vindas ao Bootcamp Itaú - Java com Inteligência Artificial — DIO" width="1400" height="992" loading="lazy"></button>
+              <figcaption><b>Boas-vindas ao Bootcamp</b><span>DIO · 09/12/2026 · 1h</span><a class="cert-valid" href="https://www.dio.me/certificate/9G30CNOF" target="_blank" rel="noopener">Validar na DIO ↗</a></figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+
       <div class="certs">
         <figure class="cert">
           <button type="button" class="cert-open" aria-label="Ampliar certificado: Imersão Claude na Prática"><img src="certificados/claude-na-pratica.jpg" alt="Certificado Imersão Claude na Prática — Daxus" width="1400" height="990" loading="lazy"></button>
